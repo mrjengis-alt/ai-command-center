@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Басқару орталығы</title>
+<meta name="description" content="Muse, ChatGPT, Claude, ElevenLabs және HeyGen қызметтеріне бір жерден тапсырма беру орталығы">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a0a18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Орталық">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{--bg:#faf6ef;--card:#ffffff;--ink:#221a15;--muted:#7a6a5e;--red:#8c0f22;--red2:#6d0a18;--gold:#c9a227;--gold2:#f0cd6e;--line:#eadfce;--chip:#f6ecd9}
+@media (prefers-color-scheme:dark){:root{--bg:#17110d;--card:#241a14;--ink:#f5ecdf;--muted:#c4ae97;--line:#3d2d20;--chip:#2e2118}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--red2),var(--red) 55%,#a31630);color:#fff;padding:26px 18px 20px;text-align:center}
+header .logo{font-size:30px;letter-spacing:4px;color:var(--gold2);font-weight:800}
+header h1{margin:6px 0 4px;font-size:22px}
+header p{margin:0;opacity:.85;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:17px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{border:0;border-radius:999px;padding:11px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3a2a00}
+.btn-ghost{background:var(--chip);color:var(--ink)}
+.btn-red{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.svc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.svc .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:17px;margin-bottom:8px}
+.svc h3{margin:0 0 2px;font-size:16px}
+.svc p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.svc button{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.task{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
+.task:first-of-type{border-top:0}
+.task .t{flex:1;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.task .s{font-size:12px;color:var(--muted)}
+.task select{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:5px}
+.task .del{background:none;color:var(--red);padding:4px 6px;font-size:16px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#221a15;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;transition:transform .25s;z-index:9;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#installBtn{display:none;width:100%;margin-bottom:14px}
+ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.55}
+.small{color:var(--muted);font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AI</div>
+  <h1>AI Басқару орталығы</h1>
+  <p>Сыртта жүрсеңіз де — тапсырма бір жерден</p>
+</header>
+<main>
+  <button id="installBtn" class="btn-gold">📲 Телефон экранына орнату</button>
+
+  <section class="card">
+    <h2>Тапсырма жазыңыз</h2>
+    <textarea id="taskText" placeholder="Мысалы: ASMY туралы 40 секундтық видео сценарийін қазақша жаз..."></textarea>
+    <div class="row">
+      <button class="btn-gold" id="copyBtn">Мәтінді көшіру</button>
+      <button class="btn-ghost" id="clearBtn">Тазалау</button>
+      <button class="btn-red" id="saveBtn">Тізімге сақтау</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Қызметті таңдаңыз</h2>
+    <div class="grid" id="svcGrid"></div>
+    <p class="small" style="margin-top:10px">Батырма мәтінді көшіріп, қызметті жаңа бетте ашады. Сол жерге мәтінді қойып жіберіңіз.</p>
+  </section>
+
+  <section class="card">
+    <h2>Дайын тапсырмалар</h2>
+    <div class="chips" id="tplChips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Менің тапсырмаларым</h2>
+    <div id="taskList"></div>
+    <p class="small" id="emptyNote">Әзірге бос. Тапсырма жазып, «Тізімге сақтау» басыңыз — тізім осы телефонда сақталады.</p>
+  </section>
+
+  <section class="card">
+    <h2>Телефон экранына қою</h2>
+    <p class="small" style="margin:0"><strong>Android (Chrome):</strong></p>
+    <ol><li>Осы бетті Chrome-да ашыңыз</li><li>⋮ мәзір → «Қосымшаны орнату» немесе «Басты экранға қосу»</li><li>«Орнату» басыңыз — AI белгісі экранға шығады</li></ol>
+    <p class="small" style="margin:10px 0 0"><strong>iPhone (Safari):</strong></p>
+    <ol><li>Осы бетті Safari-де ашыңыз</li><li>«Бөлісу» батырмасы → «Басты экранға қосу»</li><li>«Қосу» басыңыз</li></ol>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+const SERVICES=[
+ {id:'muse',name:'Muse',desc:'Жұмыс тапсырмалары, жоспар, құжат',url:'https://muse.ai',color:'#8c0f22',mark:'M'},
+ {id:'gpt',name:'ChatGPT',desc:'Мәтін, идея, талдау',url:'https://chatgpt.com',color:'#10a37f',mark:'G'},
+ {id:'claude',name:'Claude',desc:'Ұзын мәтін, құжатпен жұмыс',url:'https://claude.ai/new',color:'#c15f3c',mark:'C'},
+ {id:'eleven',name:'ElevenLabs',desc:'Мәтінді дауысқа айналдыру',url:'https://elevenlabs.io/app',color:'#111111',mark:'11'},
+ {id:'heygen',name:'HeyGen',desc:'Аватар видео жасау',url:'https://app.heygen.com/',color:'#5b5bd6',mark:'H'}
+];
+const TEMPLATES=[
+ ['Видео сценарийі','ASMY күтім жиынтығы туралы 40 секундтық қысқа видео сценарийін қазақша жаз. Тақырыбы: 40 жастан кейін тері неге құрғайды. Алғашқы 3 секундта назар аудартатын кіріспе болсын, соңында пікір жазуға шақыр. Дәлелденбеген медициналық уәде берме.'],
+ ['Kaspi сипаттамасы','ASMY қызыл 5 бөліктен тұратын күтім жиынтығына Kaspi дүкені үшін қазақша және орысша сипаттама жаз. Құрамы: тонер 100 мл, эссенция 50 мл, лосьон 100 мл, крем 50 г, сұлулық майы 5 мл. Бағасы 20 800 ₸. Ойдан шығарылған әсер уәде етпе.'],
+ ['Аударма','Мына мәтінді қазақшадан орысшаға табиғи, сатуға ыңғайлы етіп аудар: '],
+ ['Клиентке жауап','ASMY клиенті былай деп сұрады: «». Сыпайы, қысқа, қазақша жауап жаз. Баға мен жеткізу туралы білмейтін нәрсені ойдан шығарма.'],
+ ['Пост мәтіні','ASMY Instagram парақшасына қазақша пост жаз: тақырыбы — қысқы тері күтімі. Соңында сұрақ қой, хэштегтер қос.'],
+ ['Мәтінді түзету','Мына қазақша мәтіннің қатесін түзеп, әдемілеп қайта жазып бер: '],
+ ['Күн жоспары','Бүгінгі ASMY жұмыстарымды жоспарлап бер: 3 видео, тапсырыстар, клиенттерге жауап. Уақытымен реттеп жаз.'],
+ ['Жаңа идеялар','ASMY үшін TikTok-та көрілім жинайтын 5 жаңа видео идеясын бер. Әрқайсысына алғашқы 3 секундтық кіріспе жаз.']
+];
+const $=s=>document.querySelector(s);
+const grid=$('#svcGrid');
+SERVICES.forEach(s=>{
+  const d=document.createElement('div');d.className='svc';
+  d.innerHTML=`<div class="ic" style="background:${s.color}">${s.mark}</div><h3>${s.name}</h3><p>${s.desc}</p><button class="btn-gold" data-open="${s.id}">Ашу</button>`;
+  grid.appendChild(d);
+});
+const chips=$('#tplChips');
+TEMPLATES.forEach(([name,text])=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=name;
+  b.onclick=()=>{$('#taskText').value=text;toast('Үлгі қойылды: '+name);window.scrollTo({top:0,behavior:'smooth'});};
+  chips.appendChild(b);
+});
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+async function copyText(){
+  const v=$('#taskText').value;
+  if(!v.trim())return false;
+  try{await navigator.clipboard.writeText(v);return true;}
+  catch(e){const ta=$('#taskText');ta.select();document.execCommand('copy');return true;}
+}
+$('#copyBtn').onclick=async()=>{ if(await copyText()) toast('Мәтін көшірілді'); else toast('Алдымен тапсырма жазыңыз'); };
+$('#clearBtn').onclick=()=>{$('#taskText').value='';};
+grid.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-open]');if(!btn)return;
+  const s=SERVICES.find(x=>x.id===btn.dataset.open);
+  const v=$('#taskText').value;
+  if(v.trim()){await copyText();toast(s.name+' ашылады — мәтін көшірілді, қойып жіберіңіз');}
+  window.open(s.url,'_blank');
+});
+const KEY='ai-center-tasks-v1';
+function loadTasks(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function saveTasks(t){localStorage.setItem(KEY,JSON.stringify(t))}
+function render(){
+  const list=$('#taskList');const tasks=loadTasks();list.innerHTML='';
+  $('#emptyNote').style.display=tasks.length?'none':'block';
+  tasks.forEach((t,i)=>{
+    const d=document.createElement('div');d.className='task';
+    d.innerHTML=`<div class="t"></div>`;
+    d.querySelector('.t').textContent=t.text;
+    const meta=document.createElement('div');meta.className='s';meta.textContent=t.when||'';
+    d.querySelector('.t').appendChild(document.createElement('br'));d.querySelector('.t').appendChild(meta);
+    const sel=document.createElement('select');
+    ['Күтіп тұр','Жасалып жатыр','Дайын'].forEach(st=>{const o=document.createElement('option');o.textContent=st;o.value=st;if(t.status===st)o.selected=true;sel.appendChild(o);});
+    sel.onchange=()=>{const a=loadTasks();a[i].status=sel.value;saveTasks(a);};
+    const del=document.createElement('button');del.className='del';del.textContent='✕';
+    del.onclick=()=>{const a=loadTasks();a.splice(i,1);saveTasks(a);render();};
+    d.appendChild(sel);d.appendChild(del);list.appendChild(d);
+  });
+}
+$('#saveBtn').onclick=()=>{
+  const v=$('#taskText').value.trim();if(!v){toast('Алдымен тапсырма жазыңыз');return;}
+  const a=loadTasks();a.unshift({text:v,status:'Күтіп тұр',when:new Date().toLocaleString('kk-KZ')});saveTasks(a);render();toast('Тізімге сақталды');
+};
+render();
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').style.display='block';});
+$('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').style.display='none';};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
