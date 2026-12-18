@@ -88,6 +88,12 @@ ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-heigh
   </section>
 
   <section class="card">
+    <h2>Күнделікті AI жаңалықтар</h2>
+    <p class="small" style="margin:0 0 10px">Батырманы бассаңыз — жаңалық сұрауы тапсырма жолағына түседі. Сосын жоғарыдан Muse немесе ChatGPT таңдаңыз: мәтін көшіріліп, қызмет ашылады, қойып жіберсеңіз — бүгінгі жаңалықтар дайын.</p>
+    <button class="btn-gold" id="aiNewsBtn" style="width:100%">📰 Бүгінгі AI жаңалықтарды сұрау</button>
+  </section>
+
+  <section class="card">
     <h2>Менің тапсырмаларым</h2>
     <div id="taskList"></div>
     <p class="small" id="emptyNote">Әзірге бос. Тапсырма жазып, «Тізімге сақтау» басыңыз — тізім осы телефонда сақталады.</p>
@@ -281,6 +287,10 @@ const COPYLINKS=[
  ['YouTube','https://www.youtube.com/@asmybeauty'],
  ['Facebook','https://www.facebook.com/people/ASMY/61596768224341/']
 ];
+$('#aiNewsBtn').onclick=()=>{
+  $('#taskText').value='Бүгінгі AI жаңалықтарын дайындап бер: әлемдегі және Қазақстандағы ең маңызды 5–7 жаңалық. Әрқайсысына тақырып, 2–3 сөйлем мазмұн, дереккөз бен күнін жаз. Менің ASMY тері күтімі бизнесіме қатыстысы болса, «ASMY-ге пайдасы» деп бір сөйлем қос. Тек бүгінгі нақты жаңалықтарды жаз, ойдан шығарма.';
+  toast('Жаңалық сұрауы қойылды — қызмет таңдаңыз');window.scrollTo({top:0,behavior:'smooth'});
+};
 const clWrap=$('#copyLinks');
 COPYLINKS.forEach(([name,url])=>{
   const row=document.createElement('div');row.className='task';row.style.alignItems='center';
