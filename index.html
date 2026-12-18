@@ -107,6 +107,12 @@ ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-heigh
     </div>
   </section>
 
+  <section class="card">
+    <h2>Сілтемелерді көшіру</h2>
+    <div id="copyLinks"></div>
+    <p class="small" style="margin-top:8px">Клиентке жіберу керек болса — батырманы басып, сілтемені қоя салыңыз.</p>
+  </section>
+
   <section class="card" style="text-align:center">
     <h2>WhatsApp QR коды</h2>
     <img src="qr-whatsapp.png" alt="WhatsApp QR" style="width:210px;height:210px;border-radius:12px;border:1px solid var(--line);background:#fff">
@@ -264,6 +270,25 @@ function showPhrase(){const i=(dayIndex()+phraseOffset)%PHRASES.length;$('#phras
 showPhrase();
 $('#phraseNext').onclick=()=>{phraseOffset++;showPhrase();};
 $('#phraseCopy').onclick=async()=>{const t=$('#phraseRu').textContent;try{await navigator.clipboard.writeText(t);toast('Фраза көшірілді');}catch(e){toast(t);}};
+const COPYLINKS=[
+ ['Kaspi дүкені','https://l.kaspi.kz/shop/2ZCQmZ1ij54eVEL'],
+ ['WhatsApp','https://wa.me/77025994459'],
+ ['ASMY сайты','https://muse.ai/s/asmy-fxi6xvxgyxb2xolj/JY0YfqrtH14sKoIthfrW7z6XiQ3RLvHDUBHY6Z9yGgE'],
+ ['Шай сайты','https://mrjengis-alt.github.io/asmy-tea/'],
+ ['TikTok @asmy.kz','https://www.tiktok.com/@asmy.kz'],
+ ['TikTok @asmy.uhod','https://www.tiktok.com/@asmy.uhod'],
+ ['Instagram','https://www.instagram.com/asmy.zhayna'],
+ ['YouTube','https://www.youtube.com/@asmybeauty'],
+ ['Facebook','https://www.facebook.com/people/ASMY/61596768224341/']
+];
+const clWrap=$('#copyLinks');
+COPYLINKS.forEach(([name,url])=>{
+  const row=document.createElement('div');row.className='task';row.style.alignItems='center';
+  const t=document.createElement('div');t.className='t';t.textContent=name;
+  const b=document.createElement('button');b.className='btn-gold';b.textContent='Көшіру';b.style.padding='8px 14px';b.style.fontSize='14px';
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(url);toast(name+' сілтемесі көшірілді');}catch(e){toast(url);}};
+  row.appendChild(t);row.appendChild(b);clWrap.appendChild(row);
+});
 function startMic(lang,btn){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){toast('Бұл браузер дауыспен жазуды қолдамайды — Chrome қолданыңыз');return;}
