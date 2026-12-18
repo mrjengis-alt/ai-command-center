@@ -70,6 +70,11 @@ ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-heigh
       <button class="btn-ghost" id="clearBtn">Тазалау</button>
       <button class="btn-red" id="saveBtn">Тізімге сақтау</button>
     </div>
+    <div class="row">
+      <button class="btn-ghost" id="micKk">🎤 Қазақша айту</button>
+      <button class="btn-ghost" id="micRu">🎤 Орысша айту</button>
+    </div>
+    <p class="small" style="margin-top:6px">Термей-ақ, дауыспен айтыңыз — мәтін өзі жазылады. Chrome браузерінде жұмыс істейді.</p>
   </section>
 
   <section class="card">
@@ -101,6 +106,12 @@ ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-heigh
       <a class="svc" href="https://mrjengis-alt.github.io/asmy-tea/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>Шай сайты</h3><p>ASMY шайлары</p></a>
       <a class="svc" href="https://www.facebook.com/people/ASMY/61596768224341/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>Facebook</h3><p>ASMY парақшасы</p></a>
     </div>
+  </section>
+
+  <section class="card" style="text-align:center">
+    <h2>WhatsApp QR коды</h2>
+    <img src="qr-whatsapp.png" alt="WhatsApp QR" style="width:210px;height:210px;border-radius:12px;border:1px solid var(--line);background:#fff">
+    <p class="small" style="margin:8px 0 0">Клиентке осы кодты көрсетіңіз — сканерлеп, бірден WhatsApp-қа жазады.<br><strong>+7 702 599 44 59</strong></p>
   </section>
 
   <section class="card">
@@ -254,6 +265,18 @@ function showPhrase(){const i=(dayIndex()+phraseOffset)%PHRASES.length;$('#phras
 showPhrase();
 $('#phraseNext').onclick=()=>{phraseOffset++;showPhrase();};
 $('#phraseCopy').onclick=async()=>{const t=$('#phraseRu').textContent;try{await navigator.clipboard.writeText(t);toast('Фраза көшірілді');}catch(e){toast(t);}};
+function startMic(lang,btn){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Бұл браузер дауыспен жазуды қолдамайды — Chrome қолданыңыз');return;}
+  const r=new SR();r.lang=lang;r.interimResults=false;
+  const old=btn.textContent;btn.textContent='🔴 Тыңдап тұрмын...';
+  r.onresult=e=>{const t=e.results[0][0].transcript;const ta=$('#taskText');ta.value=(ta.value?ta.value+' ':'')+t;toast('Жазылды');};
+  r.onend=()=>{btn.textContent=old;};
+  r.onerror=()=>{btn.textContent=old;toast('Болмады — тағы қайталап көріңіз');};
+  try{r.start();}catch(e){btn.textContent=old;}
+}
+$('#micKk').onclick=e=>startMic('kk-KZ',e.target);
+$('#micRu').onclick=e=>startMic('ru-RU',e.target);
 const NOTE_KEY='ai-center-note-v1';
 const noteEl=$('#quickNote');
 try{noteEl.value=localStorage.getItem(NOTE_KEY)||'';}catch(e){}
