@@ -1,5 +1,5 @@
-const CACHE = 'ai-center-v2';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './owner.jpg', './set.jpg', './box.jpg', './tea-zhiger.jpg', './tea-zhenildik.jpg', './qr-whatsapp.png'];
+const CACHE = 'ai-center-v3';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './owner.jpg', './set.jpg', './box.jpg', './tea-zhiger.jpg', './tea-zhenildik.jpg', './qr-whatsapp.png', './logo-gold.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
