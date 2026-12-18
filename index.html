@@ -14,14 +14,22 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
-:root{--bg:#faf6ef;--card:#ffffff;--ink:#221a15;--muted:#7a6a5e;--red:#8c0f22;--red2:#6d0a18;--gold:#c9a227;--gold2:#f0cd6e;--line:#eadfce;--chip:#f6ecd9}
-@media (prefers-color-scheme:dark){:root{--bg:#17110d;--card:#241a14;--ink:#f5ecdf;--muted:#c4ae97;--line:#3d2d20;--chip:#2e2118}}
+:root{--bg:#faf6ef;--card:#ffffff;--ink:#221a15;--muted:#7a6a5e;--red:#8c0f22;--red2:#6d0a18;--gold:#c9a227;--gold2:#f0cd6e;--line:#eadfce;--chip:#f6ecd9;--hdr1:#6d0a18;--hdr2:#a31630}
+[data-theme="light"]{--bg:#fdfcfa;--card:#ffffff;--ink:#2b2118;--muted:#8a7a68;--line:#eee3cb;--chip:#faf3e3;--hdr1:#b08a1e;--hdr2:#d4af37}
+[data-theme="dark"]{--bg:#14100c;--card:#221a13;--ink:#f5ecdf;--muted:#c4ae97;--line:#3d2d20;--chip:#2e2118;--hdr1:#0f0b08;--hdr2:#3a0a12}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--red2),var(--red) 55%,#a31630);color:#fff;padding:26px 18px 20px;text-align:center}
+header{background:linear-gradient(135deg,var(--hdr1),var(--hdr2));color:#fff;padding:26px 18px 20px;text-align:center}
 header .logo{font-size:30px;letter-spacing:4px;color:var(--gold2);font-weight:800}
 header h1{margin:6px 0 4px;font-size:22px}
 header p{margin:0;opacity:.85;font-size:14px}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold2);box-shadow:0 4px 18px rgba(0,0,0,.35);margin-bottom:8px}
+.themes{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.themes button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);padding:8px 13px;font-size:13px}
+.themes button.on{background:var(--gold2);color:#3a2a00;border-color:var(--gold2)}
+.gal img{width:100%;border-radius:12px;display:block}
+.gal .cap{font-size:13px;color:var(--muted);margin:6px 0 10px;text-align:center}
+.gal2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .card h2{margin:0 0 10px;font-size:17px}
@@ -55,12 +63,30 @@ ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-heigh
 </head>
 <body>
 <header>
-  <div class="logo">AI</div>
+  <img class="avatar" src="owner.jpg" alt="Жайна">
+  <div class="logo">ASMY</div>
   <h1>AI Басқару орталығы</h1>
-  <p>Сыртта жүрсеңіз де — тапсырма бір жерден</p>
+  <p>Жайнаның жұмыс орталығы — тапсырма бір жерден</p>
+  <div class="themes">
+    <button data-theme-btn="brand">🔴 Қызыл-алтын</button>
+    <button data-theme-btn="light">🤍 Ақ-алтын</button>
+    <button data-theme-btn="dark">🖤 Қара-алтын</button>
+  </div>
 </header>
 <main>
   <button id="installBtn" class="btn-gold">📲 Телефон экранына орнату</button>
+
+  <section class="card gal">
+    <h2>ASMY өнімдері</h2>
+    <img src="set.jpg" alt="ASMY күтім жиынтығы">
+    <p class="cap">Қызыл 5 бөліктен тұратын күтім жиынтығы</p>
+    <img src="box.jpg" alt="ASMY сыйлық қорабы">
+    <p class="cap">Сыйлық қорабы</p>
+    <div class="gal2">
+      <div><img src="tea-zhenildik.jpg" alt="Жеңілдік шайы"><p class="cap">Жеңілдік шайы</p></div>
+      <div><img src="tea-zhiger.jpg" alt="Жігер қуат шайы"><p class="cap">Жігер қуат шайы</p></div>
+    </div>
+  </section>
 
   <section class="card">
     <h2>Тапсырма жазыңыз</h2>
@@ -318,6 +344,17 @@ $('#noteClear').onclick=()=>{noteEl.value='';try{localStorage.removeItem(NOTE_KE
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').style.display='block';});
 $('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').style.display='none';};
+const THEME_KEY='ai-center-theme';
+function applyTheme(name){
+  if(name==='brand'){document.documentElement.removeAttribute('data-theme');}
+  else{document.documentElement.setAttribute('data-theme',name);}
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.classList.toggle('on',b.dataset.themeBtn===name));
+  try{localStorage.setItem(THEME_KEY,name);}catch(e){}
+}
+let savedTheme='brand';
+try{savedTheme=localStorage.getItem(THEME_KEY)||'brand';}catch(e){}
+applyTheme(savedTheme);
+document.querySelectorAll('[data-theme-btn]').forEach(b=>{b.onclick=()=>{applyTheme(b.dataset.themeBtn);toast('Стиль: '+b.textContent.trim());};});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
