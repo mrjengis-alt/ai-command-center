@@ -90,6 +90,39 @@ ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-heigh
   </section>
 
   <section class="card">
+    <h2>Менің платформаларым</h2>
+    <div class="grid">
+      <a class="svc" href="https://www.tiktok.com/@asmy.kz" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>TikTok @asmy.kz</h3><p>Қазақша негізгі аккаунт</p></a>
+      <a class="svc" href="https://www.tiktok.com/@asmy.uhod" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>TikTok @asmy.uhod</h3><p>Орысша аккаунт</p></a>
+      <a class="svc" href="https://www.instagram.com/asmy.zhayna" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>Instagram</h3><p>@asmy.zhayna</p></a>
+      <a class="svc" href="https://studio.youtube.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>YouTube Studio</h3><p>@asmybeauty арнасы</p></a>
+      <a class="svc" href="https://l.kaspi.kz/shop/2ZCQmZ1ij54eVEL" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>Kaspi дүкені</h3><p>ASMY дүкені Kaspi-де</p></a>
+      <a class="svc" href="https://muse.ai/s/asmy-fxi6xvxgyxb2xolj/JY0YfqrtH14sKoIthfrW7z6XiQ3RLvHDUBHY6Z9yGgE" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>ASMY сайты</h3><p>Негізгі сайт</p></a>
+      <a class="svc" href="https://mrjengis-alt.github.io/asmy-tea/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>Шай сайты</h3><p>ASMY шайлары</p></a>
+      <a class="svc" href="https://www.facebook.com/people/ASMY/61596768224341/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>Facebook</h3><p>ASMY парақшасы</p></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Тағы құралдар</h2>
+    <div class="grid">
+      <a class="svc" href="https://www.capcut.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>CapCut</h3><p>Видео монтаждау</p></a>
+      <a class="svc" href="https://speechgen.io" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>SpeechGen</h3><p>Қазақша дауыс жасау</p></a>
+      <a class="svc" href="https://nanobanana.io" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>NanoBanana</h3><p>Сурет жасау және өңдеу</p></a>
+      <a class="svc" href="https://translate.google.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>Google Аударма</h3><p>Жылдам аударма</p></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Жылдам жазбалар</h2>
+    <textarea id="quickNote" placeholder="Ойға келген тақырыпты, идеяны осында жазып қойыңыз — автоматты сақталады..."></textarea>
+    <div class="row">
+      <button class="btn-ghost" id="noteClear">Жазбаны тазалау</button>
+    </div>
+    <p class="small" style="margin-top:8px">Жазба осы телефонда ғана сақталады.</p>
+  </section>
+
+  <section class="card">
     <h2>Телефон экранына қою</h2>
     <p class="small" style="margin:0"><strong>Android (Chrome):</strong></p>
     <ol><li>Осы бетті Chrome-да ашыңыз</li><li>⋮ мәзір → «Қосымшаны орнату» немесе «Басты экранға қосу»</li><li>«Орнату» басыңыз — AI белгісі экранға шығады</li></ol>
@@ -108,6 +141,8 @@ const SERVICES=[
 ];
 const TEMPLATES=[
  ['Видео сценарийі','ASMY күтім жиынтығы туралы 40 секундтық қысқа видео сценарийін қазақша жаз. Тақырыбы: 40 жастан кейін тері неге құрғайды. Алғашқы 3 секундта назар аудартатын кіріспе болсын, соңында пікір жазуға шақыр. Дәлелденбеген медициналық уәде берме.'],
+ ['ElevenLabs дауысы','ElevenLabs-та оқуға арналған таза қазақша дауыс мәтінін жаз. Тақырыбы: 40 жастан кейін тері неге құрғайды. Тек айтылатын сөздер болсын — тақырып, нұсқау, түсініктеме жазба. Ұзақтығы шамамен 40 секунд.'],
+ ['HeyGen аватар','HeyGen-да цифрлық адаммен түсіруге 35–50 секундтық видео сценарийін қазақша жаз. Тақырыбы: 40 жастан кейін тері неге құрғайды. Алғашқы 2 секундта назар аудартатын өткір ілгек болсын, тек айтылатын мәтін жаз, соңында келесі видеоға қызықтыратын аяқтама болсын. Дәлелденбеген уәде берме.'],
  ['Kaspi сипаттамасы','ASMY қызыл 5 бөліктен тұратын күтім жиынтығына Kaspi дүкені үшін қазақша және орысша сипаттама жаз. Құрамы: тонер 100 мл, эссенция 50 мл, лосьон 100 мл, крем 50 г, сұлулық майы 5 мл. Бағасы 20 800 ₸. Ойдан шығарылған әсер уәде етпе.'],
  ['Аударма','Мына мәтінді қазақшадан орысшаға табиғи, сатуға ыңғайлы етіп аудар: '],
  ['Клиентке жауап','ASMY клиенті былай деп сұрады: «». Сыпайы, қысқа, қазақша жауап жаз. Баға мен жеткізу туралы білмейтін нәрсені ойдан шығарма.'],
@@ -170,6 +205,11 @@ $('#saveBtn').onclick=()=>{
   const a=loadTasks();a.unshift({text:v,status:'Күтіп тұр',when:new Date().toLocaleString('kk-KZ')});saveTasks(a);render();toast('Тізімге сақталды');
 };
 render();
+const NOTE_KEY='ai-center-note-v1';
+const noteEl=$('#quickNote');
+try{noteEl.value=localStorage.getItem(NOTE_KEY)||'';}catch(e){}
+noteEl.addEventListener('input',()=>{try{localStorage.setItem(NOTE_KEY,noteEl.value);}catch(e){}});
+$('#noteClear').onclick=()=>{noteEl.value='';try{localStorage.removeItem(NOTE_KEY);}catch(e){}toast('Жазба тазаланды');};
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').style.display='block';});
 $('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').style.display='none';};
